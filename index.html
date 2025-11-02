@@ -1,68 +1,82 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Space Invaders</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Space Invaders - Educativo (Mejorado)</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="wrap">
-    <header>Space Invaders</header>
+    <header>Space Invaders - Educativo</header>
 
-    <!-- Menú inicial -->
+    <!-- Menú principal -->
     <div id="menu" class="overlay">
+      <!-- Menú principal (fragmento relevante) -->
       <div class="menu-panel">
-        <h1>Space Invaders</h1>
+        <h1>Space Invaders (Educativo)</h1>
+
         <div class="menu-row">
           <label>Jugadores:</label>
           <select id="player-count">
             <option value="1">1 jugador</option>
-            <option value="2">2 jugadores</option>
+            <option value="2">2 jugadores (competitivo)</option>
           </select>
         </div>
+
+        <div class="menu-row">
+          <label>Modo educativo:</label>
+          <select id="mode-select">
+            <option value="math">Matemáticas</option>
+            <option value="history">Historia</option>
+          </select>
+        </div>
+
+        <div class="menu-row">
+          <label>Tipo de partida:</label>
+          <select id="game-type-select">
+            <option value="lives">Vidas (3)</option>
+            <option value="timer">Temporizador (25s)</option>
+          </select>
+        </div>
+
         <div class="menu-row">
           <button id="configure-controls" class="btn">Configurar controles</button>
           <button id="start-game" class="btn primary">Empezar</button>
         </div>
 
-        <small class="hint">Soporta teclado y control por gamepad (Xbox series, etc.). Si tu control ESP32 emula teclado lo verás como teclado; si emula gamepad lo verás en la lista de gamepads.</small>
+        <small class="hint">Selecciona 1 o 2 jugadores. En 2 jugadores cada uno tiene su pantalla; gana quien acierte más preguntas.</small>
       </div>
+
     </div>
 
-    <!-- Modal de configuración de controles -->
+    <!-- Configuración controles (modal) -->
     <div id="controls-config" class="overlay hidden">
       <div class="menu-panel">
         <h2>Configurar controles</h2>
         <div id="players-config"></div>
-
         <div class="menu-row">
           <button id="close-config" class="btn">Cerrar</button>
           <button id="save-config" class="btn primary">Guardar</button>
         </div>
-        <small class="hint">Para asignar un botón de gamepad pulsa "Asignar gamepad" y presiona cualquier botón en tu control. Para teclado, pulsa "Asignar teclado" y luego la tecla que quieras.</small>
       </div>
     </div>
 
-    <div class="game-wrapper">
-      <div class="main" id="game-area"></div>
-
-      <div class="lose overlay-center hidden" id="lose">
-        <h1>GAME OVER</h1>
-        <h2>Better luck next time!</h2>
+    <!-- Pausa -->
+    <div id="pause-menu" class="overlay hidden">
+      <div class="menu-panel">
+        <h2>PAUSA</h2>
         <div class="menu-row">
-          <button class="btn" id="restart">Restart</button>
+          <button id="resume" class="btn primary">Continuar</button>
+          <button id="restart-pause" class="btn">Jugar de nuevo</button>
         </div>
       </div>
+    </div>
 
-      <div class="win overlay-center hidden" id="win">
-        <h1>YOU WIN!</h1>
-        <h2>Winner winner chicken dinner!</h2>
-        <div class="menu-row">
-          <button class="btn" id="restart-win">Restart</button>
-        </div>
-      </div>
+    <!-- Area de juego (si 2 jugadores se divide en dos pantallas) -->
+    <div class="game-wrapper" id="game-wrapper">
+      <!-- aquí se inyectarán las instancias de juego: .game-instance -->
     </div>
 
     <footer></footer>
