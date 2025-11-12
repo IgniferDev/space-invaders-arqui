@@ -253,3 +253,64 @@ footer { height:34px; background:black; color:white; text-align:center; padding:
   100% { filter: none; opacity: 1; }
 }
 .player-hit { animation: hitFlashNoTransform 700ms ease-in-out; }
+
+
+
+/*koijhugyvhjbkhugyuvtfg vhbjuigyufc*/
+
+/* ROUND OVERLAY */
+.round-overlay {
+  position: absolute;
+  inset: 0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  pointer-events:none;
+  z-index: 999;
+}
+.round-overlay .round-text {
+  background: rgba(0,0,0,0.75);
+  color: #fff;
+  font-size: 36px;
+  padding: 24px 40px;
+  border-radius: 12px;
+  font-weight: 800;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.6);
+  transform: scale(1);
+  transition: transform 220ms ease;
+}
+.round-overlay.hidden { display:none; }
+
+/* small top messages */
+.top-temp-msg {
+  position: relative;
+  display:inline-block;
+  background: rgba(0,0,0,0.7);
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin-left: 8px;
+  opacity: 1;
+  transition: transform .6s ease, opacity .8s ease;
+}
+.top-temp-msg.out { transform: translateY(-8px); opacity: 0; }
+
+/* leaderboard panel (menu) */
+.leaderboard-panel {
+  margin: 12px auto;
+  max-width: 820px;
+  color: #fff;
+}
+.leaderboard-panel .leaderboard-inner { background: rgba(0,0,0,0.45); padding:12px; border-radius:10px; }
+.lb-table { width:100%; border-collapse:collapse; font-size:13px; }
+.lb-table th, .lb-table td { padding:6px 8px; text-align:left; border-bottom: 1px solid rgba(255,255,255,0.06); }
+.lb-table th { font-weight:700; font-size:12px; opacity:0.9; }
+.leaderboard-panel .empty { color: #ddd; padding: 10px; }
+
+/* adapt end screen to include name input */
+.end-screen .enter-name { margin-top: 10px; display:flex; gap:8px; align-items:center; justify-content:center; }
+.end-screen .enter-name input { padding:6px; border-radius:6px; border:1px solid #333; background: #111; color: #fff; }
+.end-screen .saved-msg { color:#b8ffb8; font-weight:700; margin-top:10px; }
+
+/* small: player-hit visual darker */
+.player-hit { filter: drop-shadow(0 0 8px rgba(255,0,0,0.9)); animation: none; }
